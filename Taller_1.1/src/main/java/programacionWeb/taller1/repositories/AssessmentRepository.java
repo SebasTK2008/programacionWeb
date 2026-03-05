@@ -1,22 +1,24 @@
 package programacionWeb.taller1.repositories;
 
-import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
+import java.time.Instant;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import programacionWeb.taller1.entities.Assessment;
 
 public interface AssessmentRepository extends JpaRepository<Assessment,UUID> {
+    Page<Assessment> findByStudent_FullName(String fullName, Pageable pageable);
+    
+    Page<Assessment> findByCourse_Id(UUID courseId, Pageable pageable);
 
-    Optional<Assessment> findByStudent_FullName(String fullName);
+    Page<Assessment> findByType(String type, Pageable pageable);
 
-    List<Assessment> findByCourse_Id(UUID courseId);
+    Page<Assessment> findByStudent_IdAndScoreGreaterThanEqual(UUID studentId, int score, Pageable pageable);
 
-    List<Assessment> findByType(String type);
+    Page<Assessment> findByStudent_IdAndType(UUID studentId, String type, Pageable pageable);
 
-    List<Assessment> findByStudent_IdAndScoreGreaterThanEqual(UUID studentId, int score);
-
-    List<Assessment> findByStudent_IdAndType(UUID studentId, String type);
+    Page<Assessment> findByTakenAtBetween(Instant startDate, Instant endDate, Pageable pageable);
 }

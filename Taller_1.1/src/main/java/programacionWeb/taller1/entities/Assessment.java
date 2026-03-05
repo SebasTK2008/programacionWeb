@@ -37,10 +37,10 @@ public class Assessment {
 
 
     @ManyToOne(optional=false)
-    @JoinColumn(name = "studentId", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "student_id", referencedColumnName = "id", nullable = false)
     private Student student;
 
     @ManyToOne(optional=false)
-    @JoinColumn(name = "courseId", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "course_id", referencedColumnName = "id", nullable = false)
     private Course course;
 }

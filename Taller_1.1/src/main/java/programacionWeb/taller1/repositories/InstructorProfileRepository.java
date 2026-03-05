@@ -1,15 +1,19 @@
 package programacionWeb.taller1.repositories;
-import java.util.List;
+
 import java.util.UUID;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import programacionWeb.taller1.entities.InstructorProfile;
 
 
 public interface InstructorProfileRepository extends JpaRepository<InstructorProfile, UUID> {
-    List<InstructorProfile> findByInstructor_FullName(String fullName);
-    List<InstructorProfile> findByInstructor_Email(String email);
+    Page<InstructorProfile> findByInstructor_FullName(String fullName, Pageable pageable);
 
-    List<InstructorProfile> findByPhoneNumber(String phoneNumber);
+    Optional<InstructorProfile> findByPhoneNumber(String phoneNumber);
+
+    Boolean existsByPhoneNumber(String phoneNumber);
 }
