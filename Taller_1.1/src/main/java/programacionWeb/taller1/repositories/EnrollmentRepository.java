@@ -36,8 +36,8 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, UUID> {
     en un futuro plantear el uso de un DTO en vez de Object[],
     el metodo agrupa por id y titulo debido a que se desconoce si cada titulo es único */
     @Query("SELECT c.id, c.title, COUNT(DISTINCT e.student.id)" +
-           "FROM Enrollment e JOIN e.course c" + 
-           "GROUP BY c.id, c.title" +
-           "ORDER BY COUNT(DISTINCT e.student.id) DESC")
+           " FROM Enrollment e JOIN e.course c" + 
+           " GROUP BY c.id, c.title" +
+           " ORDER BY COUNT(DISTINCT e.student.id) DESC")
     Page<Object[]> countEnrollmentsByCourse(Pageable pageable);
 }

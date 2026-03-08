@@ -1,0 +1,132 @@
+package programacionWeb.taller1.repositories;
+
+import programacionWeb.taller1.entities.Student;
+
+import org.springframework.data.domain.Pageable;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class StudentRepositoryTest extends AbstractRepositoryIT {
+
+  @Autowired
+  private StudentRepository studentRepository;
+
+  @Test
+  @DisplayName("Student: guarda correctamente")
+  void testSave() {
+    // Given
+    var saved = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+
+    // When/Then
+    assertThat(saved).isNotNull();
+    assertThat(saved.getId()).isNotNull();
+    assertThat(saved.getEmail()).isEqualTo("john.doe@example.com");
+    assertThat(saved.getFullName()).isEqualTo("John Doe");
+  }
+
+  @Test
+  @DisplayName("Student: borra correctamente")
+  void testDelete() {
+    // Given
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    
+    // When
+    studentRepository.delete(student);
+    
+    // Then
+    assertThat(studentRepository.findById(student.getId())).isNotPresent();
+  }
+
+  @Test
+  @DisplayName("Student: actualiza correctamente")
+  void testUpdate() {
+    // Given
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    student.setFullName("Jane Smith");
+    student.setEmail("jane.smith@example.com");
+
+    // When
+    var updated = studentRepository.save(student);
+
+    // Then
+    assertThat(updated).isNotNull();
+    assertThat(updated.getId()).isEqualTo(student.getId());
+    assertThat(updated.getFullName()).isEqualTo("Jane Smith");
+    assertThat(updated.getEmail()).isEqualTo("jane.smith@example.com");
+  }
+
+  @Test
+  @DisplayName("Student: encuentra por ID")
+  void testFindById() {
+    // Given
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+
+    // When
+    var found = studentRepository.findById(student.getId());
+
+    // Then
+    assertThat(found).isPresent();
+    assertThat(found.get().getId()).isEqualTo(student.getId());
+  }
+
+  @Test
+  @DisplayName("Student: encuentra todos los estudiantes")
+  void testFindAll() {
+    // Given
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student2 = studentRepository.save(Student.builder().fullName("Jane Smith").email("jane.smith@example.com").build());
+
+    // When
+    var found = studentRepository.findAll();
+
+    // Then
+    assertThat(found).hasSize(2);
+    assertThat(found).extracting(Student::getId).containsExactlyInAnyOrder(student1.getId(), student2.getId());
+  }
+
+  @Test
+  @DisplayName("Student: encuentra por email y verifica existencia por email")
+  void testFindByEmail() {
+    // Given
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+
+    // When
+    var found = studentRepository.findByEmail("john.doe@example.com");
+
+    // Then
+    assertThat(studentRepository.existsByEmail("john.doe@example.com")).isTrue();
+    assertThat(found.get().getId()).isEqualTo(student.getId());
+  }
+
+  @Test
+  @DisplayName("Student: encuentra por nombre completo conteniendo (ignorando mayúsculas/minúsculas)")
+  void testFindByFullNameContainingIgnoreCase() {
+    // Given
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+
+    // When
+    var found = (studentRepository.findByFullNameContainingIgnoreCase("john", Pageable.ofSize(10))).getContent();
+
+    // Then
+    assertThat(found).extracting(Student::getId).containsExactly(student.getId());
+  }
+
+  @Test
+  @DisplayName("Student: encuentra varios por nombre completo conteniendo (ignorando mayúsculas/minúsculas)")
+  void testFindAllByFullNameContainingIgnoreCase() {
+    // Given
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student2 = studentRepository.save(Student.builder().fullName("John Jose").email("john.jose@example.com").build());
+
+    // When
+    var found = (studentRepository.findByFullNameContainingIgnoreCase("john", Pageable.ofSize(10))).getContent();
+
+    // Then
+    assertThat(found).hasSize(2);
+    assertThat(found).extracting(Student::getId).containsExactlyInAnyOrder(student1.getId(), student2.getId());
+  }
+}
