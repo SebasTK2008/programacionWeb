@@ -33,6 +33,6 @@ public class InstructorProfile {
     private String bio;
 
     @OneToOne(optional=false)
-    @JoinColumn(name = "instructor_id", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "instructor_id", referencedColumnName = "id", nullable = false, unique = true)
     private Instructor instructor;
 }

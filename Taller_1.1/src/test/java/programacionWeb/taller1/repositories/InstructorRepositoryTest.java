@@ -18,7 +18,7 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Instructor: guarda correctamente")
-  void testSave() {
+  void shouldSave() {
     // Given
     var saved = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
@@ -31,7 +31,7 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Instructor: borra correctamente")
-  void testDelete() {
+  void shouldDelete() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
@@ -44,7 +44,7 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Instructor: actualiza correctamente")
-  void testUpdate() {
+  void shouldUpdate() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     instructor.setFullName("Jane Doe");
@@ -62,7 +62,7 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Instructor: encuentra por ID")
-  void testFindById() {
+  void shouldFindById() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
@@ -76,7 +76,7 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Instructor: encuentra todos los instructores")
-  void testFindAll() {
+  void shouldFindAll() {
     // Given
     var instructor1 = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var instructor2 = instructorRepository.save(Instructor.builder().fullName("Jane Doe").email("jane.doe@example.com").createdAt(Instant.now()).build());
@@ -90,7 +90,8 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
   }
 
   @Test
-  void testExistsByEmail() {
+  @DisplayName("Instructor: verifica existencia por email")
+  void shouldExistsByEmail() {
     // Given
     instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
@@ -102,7 +103,8 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
   }
 
   @Test
-  void testFindByEmail() {
+  @DisplayName("Instructor: encuentra por email")
+  void shouldFindByEmail() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
@@ -115,7 +117,8 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
   }
 
   @Test
-  void testFindByFullNameContainingIgnoreCase() {
+  @DisplayName("Instructor: encuentra por nombre completo (case-insensitive)")
+  void shouldFindByFullNameContainingIgnoreCase() {
     // Given
     var instructor1 = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var instructor2 = instructorRepository.save(Instructor.builder().fullName("John Andres").email("john.andres@example.com").createdAt(Instant.now()).build());

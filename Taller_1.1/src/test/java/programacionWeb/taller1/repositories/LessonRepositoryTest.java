@@ -21,7 +21,7 @@ public class LessonRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Lesson: guarda correctamente")
-  void testSave() {
+  void shouldSave() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Closed").build());
     var saved = lessonRepository.save(Lesson.builder().title("Introduction to Java").orderIndex(1).course(course).build());
@@ -34,7 +34,7 @@ public class LessonRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Lesson: borra correctamente")
-  void testDelete() {
+  void shouldDelete() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Closed").build());
     var lesson = lessonRepository.save(Lesson.builder().title("Introduction to Java").orderIndex(1).course(course).build());
@@ -48,7 +48,7 @@ public class LessonRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Lesson: actualiza correctamente")
-  void testUpdate() {
+  void shouldUpdate() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Closed").build());
     var lesson = lessonRepository.save(Lesson.builder().title("Introduction to Java").orderIndex(1).course(course).build());
@@ -67,7 +67,7 @@ public class LessonRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Lesson: encuentra por ID")
-  void testFindById() {
+  void shouldFindById() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Closed").build());
     var lesson = lessonRepository.save(Lesson.builder().title("Introduction to Java").orderIndex(1).course(course).build());
@@ -82,7 +82,7 @@ public class LessonRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Lesson: encuentra todos los lessons")
-  void testFindAll() {
+  void shouldFindAll() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Closed").build());
     var lesson1 = lessonRepository.save(Lesson.builder().title("Introduction to Java").orderIndex(1).course(course).build());
@@ -98,7 +98,7 @@ public class LessonRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Lesson: encuentra todas las lecciones de un curso ordenadas por índice de orden")
-  void testFindAllLessonsOrderByOrderIndex() {
+  void shouldFindAllLessonsOrderByOrderIndex() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Closed").build());
 
@@ -117,7 +117,7 @@ public class LessonRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Lesson: encuentra por título (ignorando mayúsculas/minúsculas)")
-  void testFindByCourse_TitleIgnoreCase() {
+  void shouldFindByCourse_TitleIgnoreCase() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Closed").build());
     var lesson = lessonRepository.save(Lesson.builder().title("Introduction to Java").orderIndex(1).course(course).build());
@@ -132,7 +132,7 @@ public class LessonRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Lesson: encuentra por título conteniendo (ignorando mayúsculas/minúsculas)")
-  void testFindByTitleContainingIgnoreCase() {
+  void shouldFindByTitleContainingIgnoreCase() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Closed").build());
     var lesson = lessonRepository.save(Lesson.builder().title("Introduction to Java").orderIndex(1).course(course).build());

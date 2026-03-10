@@ -17,7 +17,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: guarda correctamente")
-  void testSave() {
+  void shouldSave() {
     // Given
     var saved = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
 
@@ -30,7 +30,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: borra correctamente")
-  void testDelete() {
+  void shouldDelete() {
     // Given
     var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
     
@@ -43,7 +43,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: actualiza correctamente")
-  void testUpdate() {
+  void shouldUpdate() {
     // Given
     var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
     student.setFullName("Jane Smith");
@@ -61,7 +61,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: encuentra por ID")
-  void testFindById() {
+  void shouldFindById() {
     // Given
     var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
 
@@ -75,7 +75,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: encuentra todos los estudiantes")
-  void testFindAll() {
+  void shouldFindAll() {
     // Given
     var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
     var student2 = studentRepository.save(Student.builder().fullName("Jane Smith").email("jane.smith@example.com").build());
@@ -90,7 +90,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: encuentra por email")
-  void testFindByEmail() {
+  void shouldFindByEmail() {
     // Given
     var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
 
@@ -103,7 +103,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: verifica existencia por email")
-  void testExistsByEmail() {
+  void shouldExistsByEmail() {
     // Given
     studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
 
@@ -116,7 +116,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: encuentra por nombre completo conteniendo (ignorando mayúsculas/minúsculas)")
-  void testFindByFullNameContainingIgnoreCase() {
+  void shouldFindByFullNameContainingIgnoreCase() {
     // Given
     var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
 
@@ -129,7 +129,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("Student: encuentra varios por nombre completo conteniendo (ignorando mayúsculas/minúsculas)")
-  void testFindAllByFullNameContainingIgnoreCase() {
+  void shouldFindAllByFullNameContainingIgnoreCase() {
     // Given
     var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
     var student2 = studentRepository.save(Student.builder().fullName("John Jose").email("john.jose@example.com").build());

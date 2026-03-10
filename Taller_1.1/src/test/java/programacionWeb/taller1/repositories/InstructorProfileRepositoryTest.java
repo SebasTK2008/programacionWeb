@@ -21,7 +21,7 @@ public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("InstructorProfile: guarda correctamente")
-  void testSave() {
+  void shouldSave() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var saved = instructorProfileRepository.save(InstructorProfile.builder().phoneNumber("123456789").instructor(instructor).build());
@@ -36,7 +36,7 @@ public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("InstructorProfile: borra correctamente")
-  void testDelete() {
+  void shouldDelete() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var profile = instructorProfileRepository.save(InstructorProfile.builder().phoneNumber("123456789").instructor(instructor).build());
@@ -51,7 +51,7 @@ public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("InstructorProfile: actualiza correctamente")
-  void testUpdate() {
+  void shouldUpdate() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var profile = instructorProfileRepository.save(InstructorProfile.builder().phoneNumber("123456789").instructor(instructor).build());
@@ -68,7 +68,7 @@ public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("InstructorProfile: encuentra por ID")
-  void testFindById() {
+  void shouldFindById() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var profile = instructorProfileRepository.save(InstructorProfile.builder().phoneNumber("123456789").instructor(instructor).build());
@@ -83,7 +83,7 @@ public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
 
   @Test
   @DisplayName("InstructorProfile: encuentra todos los perfiles de instructores")
-  void testFindAll() {
+  void shouldFindAll() {
     // Given
     var instructor1 = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var instructor2 = instructorRepository.save(Instructor.builder().fullName("Jane Doe").email("jane.doe@example.com").createdAt(Instant.now()).build());
@@ -99,7 +99,8 @@ public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
   }
 
   @Test
-  void testExistsByPhoneNumber() {
+  @DisplayName("InstructorProfile: verifica existencia por número de teléfono")
+  void shouldExistsByPhoneNumber() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     instructorProfileRepository.save(InstructorProfile.builder().phoneNumber("123456789").instructor(instructor).build());
@@ -112,7 +113,8 @@ public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
   }
 
   @Test
-  void testFindByInstructor_FullName() {
+  @DisplayName("InstructorProfile: encuentra por nombre completo del instructor (case-insensitive)")
+  void shouldFindByInstructor_FullName() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var profile = instructorProfileRepository.save(InstructorProfile.builder().phoneNumber("123456789").instructor(instructor).build());
@@ -126,7 +128,8 @@ public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
   }
 
   @Test
-  void testFindByPhoneNumber() {
+  @DisplayName("InstructorProfile: encuentra por número de teléfono")
+  void shouldFindByPhoneNumber() {
     // Given
     var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var profile = instructorProfileRepository.save(InstructorProfile.builder().phoneNumber("123456789").instructor(instructor).build());
