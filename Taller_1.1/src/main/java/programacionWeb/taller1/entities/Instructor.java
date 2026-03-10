@@ -37,7 +37,7 @@ public class Instructor{
     @Column(name="created_at", nullable=  false)
     private Instant createdAt ;
 
-    @Column(name="updated_at", nullable=  false)
+    @Column(name="updated_at")
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "instructor")
