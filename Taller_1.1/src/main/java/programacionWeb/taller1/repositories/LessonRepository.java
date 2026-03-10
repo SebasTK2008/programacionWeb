@@ -16,6 +16,6 @@ public interface LessonRepository extends JpaRepository<Lesson, UUID> {
     Page<Lesson> findByTitleContainingIgnoreCase(String title, Pageable pageable);
 
     // Retorna todas las clases de un curso ordenadas por su índice de orden
-    @Query("SELECT l FROM Lesson l WHERE l.course.title = :courseTitle ORDER BY l.orderIndex DESC")
-    Page<Lesson> findAllLessonsOrderByOrderIndex(@Param("courseTitle") String courseTitle, Pageable pageable);
+    @Query("SELECT l FROM Lesson l WHERE l.course.id = :courseId ORDER BY l.orderIndex ASC")
+    Page<Lesson> findAllLessonsByCourseOrderByOrderIndex(@Param("courseId") UUID courseId, Pageable pageable);
 }

@@ -30,19 +30,19 @@ public class Course {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name="title", nullable=  false)
+    @Column(name="title", nullable = false)
     private String title;
 
-    @Column(name="status", nullable=  false)
+    @Column(name="status", nullable = false)
     private String status;
 
-    @Column( nullable=  false)
+    @Column( nullable = false)
     private boolean active;
 
-    @Column(name="created_at", nullable=  false)
+    @Column(name="created_at", nullable = false)
     private Instant createdAt ;
 
-    @Column(name="updated_at", nullable=  false)
+    @Column(name="updated_at")
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "course")
@@ -55,6 +55,6 @@ public class Course {
     private Set<Lesson> lessons;
 
     @ManyToOne
-    @JoinColumn(name="Instructor_id", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name="Instructor_id", referencedColumnName = "id")
     private Instructor instructor;
 }
