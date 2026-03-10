@@ -29,7 +29,7 @@ public class Assessment {
     @Column(name = "type", nullable = false)
     private String type;
 
-    @Column(name = "score", nullable = false)
+    @Column(name = "score")
     private int score;
 
     @Column(name = "takenAt")
