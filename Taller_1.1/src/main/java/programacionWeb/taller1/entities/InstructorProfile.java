@@ -29,7 +29,7 @@ public class InstructorProfile {
     @Column(name = "phone_number", nullable = false, unique = true)
     private String phoneNumber;
 
-    @Column(name = "bio", nullable = false)
+    @Column(name = "bio")
     private String bio;
 
     @OneToOne(optional=false)

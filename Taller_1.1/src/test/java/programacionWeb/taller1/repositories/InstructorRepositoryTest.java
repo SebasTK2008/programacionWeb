@@ -92,10 +92,10 @@ public class InstructorRepositoryTest extends AbstractRepositoryIT {
   @Test
   void testExistsByEmail() {
     // Given
-    var instructor = instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    instructorRepository.save(Instructor.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
     // When
-    var exists = instructorRepository.existsByEmail(instructor.getEmail());
+    var exists = instructorRepository.existsByEmail("john.doe@example.com");
 
     // Then
     assertThat(exists).isTrue();

@@ -89,7 +89,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   }
 
   @Test
-  @DisplayName("Student: encuentra por email y verifica existencia por email")
+  @DisplayName("Student: encuentra por email")
   void testFindByEmail() {
     // Given
     var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
@@ -98,8 +98,20 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
     var found = studentRepository.findByEmail("john.doe@example.com");
 
     // Then
-    assertThat(studentRepository.existsByEmail("john.doe@example.com")).isTrue();
     assertThat(found.get().getId()).isEqualTo(student.getId());
+  }
+
+  @Test
+  @DisplayName("Student: verifica existencia por email")
+  void testExistsByEmail() {
+    // Given
+    studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+
+    // When
+    var exists = studentRepository.existsByEmail("john.doe@example.com");
+
+    // Then
+    assertThat(exists).isTrue();
   }
 
   @Test

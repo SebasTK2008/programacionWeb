@@ -11,7 +11,7 @@ import programacionWeb.taller1.entities.InstructorProfile;
 
 
 public interface InstructorProfileRepository extends JpaRepository<InstructorProfile, UUID> {
-    Page<InstructorProfile> findByInstructor_FullName(String fullName, Pageable pageable);
+    Page<InstructorProfile> findByInstructor_FullNameIgnoreCase(String fullName, Pageable pageable);
 
     Optional<InstructorProfile> findByPhoneNumber(String phoneNumber);
 
