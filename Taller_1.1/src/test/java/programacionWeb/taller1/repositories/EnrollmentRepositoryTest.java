@@ -175,7 +175,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   void shouldFindByEnrolledAtAfter() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now().minusSeconds(7200)).status("Open").build());
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var enrollment = enrollmentRepository.save(Enrollment.builder().status("Confirmed").course(course).student(student1).enrolledAt(Instant.now()).build());
 
     // When
