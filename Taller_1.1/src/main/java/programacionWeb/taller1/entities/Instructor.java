@@ -3,6 +3,7 @@ package programacionWeb.taller1.entities;
 import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
+import java.util.HashSet;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -41,8 +42,13 @@ public class Instructor{
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "instructor")
-    private Set<Course> courses;
+    private Set<Course> courses = new HashSet<>();
 
     @OneToOne(mappedBy = "instructor")
     private InstructorProfile profile;
+
+    public addCourse(Course c){
+        courses.add(c);
+        c.setInstructor(this);
+    }
 }
