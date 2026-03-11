@@ -3,6 +3,7 @@ package programacionWeb.taller1.entities;
 import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
+import java.util.HashSet;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -32,15 +33,27 @@ public class Student {
     @Column(name = "email", nullable = false, unique = true)
     private String email;
 
-    @Column(name = "created_at")
+    @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
     @Column(name = "updated_at")
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "student")
-    private Set<Assessment> assessments;
+    @Builder.Default
+    private Set<Assessment> assessments = new HashSet<>();
 
     @OneToMany(mappedBy = "student")
-    private Set<Enrollment> enrollments;
+    @Builder.Default
+    private Set<Enrollment> enrollments = new HashSet<>();
+
+    public void addEnrollment(Enrollment e){
+        enrollments.add(e);
+        e.setStudent(this);
+    }
+
+    public void addAssessment(Assessment a){
+        assessments.add(a);
+        a.setStudent(this);
+    }
 }

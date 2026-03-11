@@ -47,12 +47,15 @@ public class Course {
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "course")
+    @Builder.Default
     private Set<Assessment> assessments = new HashSet<>();
 
     @OneToMany(mappedBy = "course")
+    @Builder.Default
     private Set<Enrollment> enrollments = new HashSet<>();
 
     @OneToMany(mappedBy = "course")
+    @Builder.Default
     private Set<Lesson> lessons = new HashSet<>();
 
     @ManyToOne
@@ -60,7 +63,7 @@ public class Course {
     private Instructor instructor;
 
     public void addEnrollment(Enrollment e) {
-        enrollment.add(e);
+        enrollments.add(e);
         e.setCourse(this);
     }
 
@@ -70,7 +73,7 @@ public class Course {
     }
 
     public void addLesson(Lesson l){
-        lesson.add(l);
+        lessons.add(l);
         l.setCourse(this);
     }
 }

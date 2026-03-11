@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.assertj.core.api.Assertions.assertThat;
+import java.time.Instant;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -19,7 +20,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: guarda correctamente")
   void shouldSave() {
     // Given
-    var saved = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var saved = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
     // When/Then
     assertThat(saved).isNotNull();
@@ -32,7 +33,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: borra correctamente")
   void shouldDelete() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     
     // When
     studentRepository.delete(student);
@@ -45,7 +46,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: actualiza correctamente")
   void shouldUpdate() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     student.setFullName("Jane Smith");
     student.setEmail("jane.smith@example.com");
 
@@ -63,7 +64,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: encuentra por ID")
   void shouldFindById() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
     // When
     var found = studentRepository.findById(student.getId());
@@ -77,8 +78,8 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: encuentra todos los estudiantes")
   void shouldFindAll() {
     // Given
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
-    var student2 = studentRepository.save(Student.builder().fullName("Jane Smith").email("jane.smith@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    var student2 = studentRepository.save(Student.builder().fullName("Jane Smith").email("jane.smith@example.com").createdAt(Instant.now()).build());
 
     // When
     var found = studentRepository.findAll();
@@ -92,7 +93,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: encuentra por email")
   void shouldFindByEmail() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
     // When
     var found = studentRepository.findByEmail("john.doe@example.com");
@@ -105,7 +106,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: verifica existencia por email")
   void shouldExistsByEmail() {
     // Given
-    studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
     // When
     var exists = studentRepository.existsByEmail("john.doe@example.com");
@@ -118,7 +119,7 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: encuentra por nombre completo conteniendo (ignorando mayúsculas/minúsculas)")
   void shouldFindByFullNameContainingIgnoreCase() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
 
     // When
     var found = (studentRepository.findByFullNameContainingIgnoreCase("john", Pageable.ofSize(10))).getContent();
@@ -131,8 +132,8 @@ public class StudentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Student: encuentra varios por nombre completo conteniendo (ignorando mayúsculas/minúsculas)")
   void shouldFindAllByFullNameContainingIgnoreCase() {
     // Given
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
-    var student2 = studentRepository.save(Student.builder().fullName("John Jose").email("john.jose@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    var student2 = studentRepository.save(Student.builder().fullName("John Jose").email("john.jose@example.com").createdAt(Instant.now()).build());
 
     // When
     var found = (studentRepository.findByFullNameContainingIgnoreCase("john", Pageable.ofSize(10))).getContent();

@@ -32,22 +32,23 @@ public class Instructor{
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(name="full_Name", nullable=  false)
+    @Column(name="full_Name", nullable = false)
     private String fullName;
     
-    @Column(name="created_at", nullable=  false)
+    @Column(name="created_at", nullable = false)
     private Instant createdAt ;
 
     @Column(name="updated_at")
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "instructor")
+    @Builder.Default
     private Set<Course> courses = new HashSet<>();
 
     @OneToOne(mappedBy = "instructor")
     private InstructorProfile profile;
 
-    public addCourse(Course c){
+    public void addCourse(Course c){
         courses.add(c);
         c.setInstructor(this);
     }

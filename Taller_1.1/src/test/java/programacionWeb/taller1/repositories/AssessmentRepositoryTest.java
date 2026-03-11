@@ -26,7 +26,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: guarda correctamente")
   void shouldSave() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var saved = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
 
@@ -42,7 +42,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: borra correctamente")
   void shouldDelete() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
     
@@ -59,7 +59,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: actualiza correctamente")
   void shouldUpdate() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
     assessment.setScore(90);
@@ -79,7 +79,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: encuentra por ID")
   void shouldFindById() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
 
@@ -95,7 +95,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: encuentra todos los assessments")
   void shouldFindAll() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment1 = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
     var assessment2 = assessmentRepository.save(Assessment.builder().score(90).type("Quiz").student(student).course(course).build());
@@ -114,7 +114,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: encuentra por ID del curso")
   void shouldFindByCourse_Id() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment1 = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
     var assessment2 = assessmentRepository.save(Assessment.builder().score(90).type("Quiz").student(student).course(course).build());
@@ -132,7 +132,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: encuentra por el nombre completo del estudiante")
   void shouldFindByStudent_FullName() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment1 = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
     var assessment2 = assessmentRepository.save(Assessment.builder().score(90).type("Quiz").student(student).course(course).build());
@@ -150,7 +150,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: encuentra por el ID del estudiante y puntuación mayor o igual a un valor")
   void shouldFindByStudent_IdAndScoreGreaterThanEqual() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
     var assessment2 = assessmentRepository.save(Assessment.builder().score(90).type("Quiz").student(student).course(course).build());
@@ -169,7 +169,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: encuentra por el ID del estudiante y tipo de evaluación")
   void shouldFindByStudent_IdAndType() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).build());
 
@@ -188,7 +188,7 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: encuentra por rango entre dos fechas")
   void shouldFindByTakenAtBetween() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).takenAt(Instant.now().minusSeconds(2000)).build());
 
@@ -205,8 +205,8 @@ public class AssessmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Assessment: encuentra por tipo")
   void shouldFindByType() {
     // Given
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
-    var student2 = studentRepository.save(Student.builder().fullName("Jane Smith").email("jane.smith@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    var student2 = studentRepository.save(Student.builder().fullName("Jane Smith").email("jane.smith@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var assessment1 = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student1).course(course).build());
     var assessment2 = assessmentRepository.save(Assessment.builder().score(90).type("Exam").student(student2).course(course).build());

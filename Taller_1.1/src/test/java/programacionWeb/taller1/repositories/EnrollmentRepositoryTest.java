@@ -27,7 +27,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Enrollment: guarda correctamente")
   void shouldSave() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var saved = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student).build());
 
@@ -45,7 +45,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Enrollment: borra correctamente")
   void shouldDelete() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var enrollment = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student).build());
 
@@ -62,7 +62,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Enrollment: actualiza correctamente")
   void shouldUpdate() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var enrollment = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student).build());
     enrollment.setStatus("Cancelled");
@@ -80,7 +80,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Enrollment: encuentra por ID")
   void shouldFindById() {
     // Given
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var enrollment = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student).build());
 
@@ -96,8 +96,8 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   @DisplayName("Enrollment: encuentra todos los registros")
   void shouldFindAll() {
     // Given
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
-    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").createdAt(Instant.now()).build());
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var enrollment1 = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student1).build());
     var enrollment2 = enrollmentRepository.save(Enrollment.builder().status("Cancelled").course(course).student(student2).build());
@@ -116,9 +116,9 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
     // Given
     var course1 = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var course2 = courseRepository.save(Course.builder().title("Python Course").active(true).createdAt(Instant.now()).status("Open").build());
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
-    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").build());
-    var student3 = studentRepository.save(Student.builder().fullName("Michael Morales").email("champ.morales@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").createdAt(Instant.now()).build());
+    var student3 = studentRepository.save(Student.builder().fullName("Michael Morales").email("champ.morales@example.com").createdAt(Instant.now()).build());
     enrollmentRepository.save(Enrollment.builder().status("Pending").course(course1).student(student1).build());
     enrollmentRepository.save(Enrollment.builder().status("Pending").course(course1).student(student2).build());
     enrollmentRepository.save(Enrollment.builder().status("Pending").course(course2).student(student3).build());
@@ -139,8 +139,8 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   void shouldFindByCourse_Id() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
-    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").createdAt(Instant.now()).build());
     enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student1).build());
     enrollmentRepository.save(Enrollment.builder().status("Cancelled").course(course).student(student2).build());
 
@@ -157,8 +157,8 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   void shouldFindByCourse_Title() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
-    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").createdAt(Instant.now()).build());
     enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student1).build());
     enrollmentRepository.save(Enrollment.builder().status("Cancelled").course(course).student(student2).build());
 
@@ -191,7 +191,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   void shouldFindByEnrolledAtBetween() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now().minusSeconds(7200)).status("Open").build());
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var enrollment = enrollmentRepository.save(Enrollment.builder().status("Confirmed").course(course).student(student1).enrolledAt(Instant.now().minusSeconds(2000)).build());
 
     // When
@@ -207,8 +207,8 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   void shouldFindByStatus() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
-    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
-    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").build());
+    var student1 = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
+    var student2 = studentRepository.save(Student.builder().fullName("Jane Doe").email("jane.doe@example.com").createdAt(Instant.now()).build());
     var enrollment1 = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student1).build());
     var enrollment2 = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student2).build());
 
@@ -232,7 +232,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
     // Given
     var course1 = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
     var course2 = courseRepository.save(Course.builder().title("Python Course").active(true).createdAt(Instant.now()).status("Open").build());
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var enrollment1 = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course1).student(student).build());
     var enrollment2 = enrollmentRepository.save(Enrollment.builder().status("Cancelled").course(course2).student(student).build());
 
@@ -251,7 +251,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   void shouldFindByStudent_IdAndCourse_Id() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var enrollment1 = enrollmentRepository.save(Enrollment.builder().status("Cancelled").course(course).student(student).build());
     var enrollment2 = enrollmentRepository.save(Enrollment.builder().status("Pending").course(course).student(student).build());
 
@@ -268,7 +268,7 @@ public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
   void shouldFindByStudent_IdAndStatus() {
     // Given
     var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
-    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").build());
+    var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
     var enrollment = enrollmentRepository.save(Enrollment.builder().status("Cancelled").course(course).student(student).build());
 
     // When
