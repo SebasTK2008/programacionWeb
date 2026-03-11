@@ -3,6 +3,7 @@ package programacionWeb.taller1.entities;
 import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
+import java.util.HashSet;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -46,15 +47,30 @@ public class Course {
     private Instant updatedAt;
 
     @OneToMany(mappedBy = "course")
-    private Set<Assessment> assessments;
+    private Set<Assessment> assessments = new HashSet<>();
 
     @OneToMany(mappedBy = "course")
-    private Set<Enrollment> enrollments;
+    private Set<Enrollment> enrollments = new HashSet<>();
 
     @OneToMany(mappedBy = "course")
-    private Set<Lesson> lessons;
+    private Set<Lesson> lessons = new HashSet<>();
 
     @ManyToOne
     @JoinColumn(name="Instructor_id", referencedColumnName = "id")
     private Instructor instructor;
+
+    public void addEnrollment(Enrollment e) {
+        enrollment.add(e);
+        e.setCourse(this);
+    }
+
+    public void addAssessment(Assessment a){
+        assessments.add(a);
+        a.setCourse(this);
+    }
+
+    public void addLesson(Lesson l){
+        lesson.add(l);
+        l.setCourse(this);
+    }
 }
