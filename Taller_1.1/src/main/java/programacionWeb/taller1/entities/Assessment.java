@@ -1,5 +1,5 @@
 package programacionWeb.taller1.entities;
-//Hola
+
 import java.time.Instant;
 import java.util.UUID;
 
