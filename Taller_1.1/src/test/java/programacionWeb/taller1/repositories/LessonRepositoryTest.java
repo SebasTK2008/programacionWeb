@@ -1,16 +1,15 @@
 package programacionWeb.taller1.repositories;
 
-import programacionWeb.taller1.entities.Lesson;
-import programacionWeb.taller1.entities.Course;
-
-import org.springframework.data.domain.Pageable;
 import java.time.Instant;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
 import static org.assertj.core.api.Assertions.assertThat;
-
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+
+import programacionWeb.taller1.entities.Course;
+import programacionWeb.taller1.entities.Lesson;
 
 public class LessonRepositoryTest extends AbstractRepositoryIT {
 

@@ -1,15 +1,14 @@
 package programacionWeb.taller1.repositories;
 
-import programacionWeb.taller1.entities.Instructor;
-
 import java.time.Instant;
-import org.springframework.data.domain.Pageable;
 
 import static org.assertj.core.api.Assertions.assertThat;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+
+import programacionWeb.taller1.entities.Instructor;
 
 public class InstructorRepositoryTest extends AbstractRepositoryIT {
 

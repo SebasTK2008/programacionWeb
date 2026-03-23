@@ -4,10 +4,11 @@ import java.util.UUID;
 import java.time.Instant;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 import programacionWeb.taller1.entities.Assessment;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface AssessmentRepository extends JpaRepository<Assessment,UUID> {
     Page<Assessment> findByStudent_FullName(String fullName, Pageable pageable);

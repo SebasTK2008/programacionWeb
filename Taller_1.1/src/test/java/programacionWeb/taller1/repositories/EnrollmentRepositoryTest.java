@@ -9,10 +9,13 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import programacionWeb.taller1.entities.Course;
 import programacionWeb.taller1.entities.Enrollment;
 import programacionWeb.taller1.entities.Student;
 import programacionWeb.taller1.entities.dto.CourseEnrollmentStats;
-import programacionWeb.taller1.entities.Course;
+import programacionWeb.taller1.repositories.CourseRepository;
+import programacionWeb.taller1.repositories.EnrollmentRepository;
+import programacionWeb.taller1.repositories.StudentRepository;
 
 public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
 
