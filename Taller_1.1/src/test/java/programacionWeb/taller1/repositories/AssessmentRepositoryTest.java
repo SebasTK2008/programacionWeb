@@ -12,9 +12,6 @@ import org.springframework.data.domain.Pageable;
 import programacionWeb.taller1.entities.Assessment;
 import programacionWeb.taller1.entities.Course;
 import programacionWeb.taller1.entities.Student;
-import programacionWeb.taller1.repositories.AssessmentRepository;
-import programacionWeb.taller1.repositories.CourseRepository;
-import programacionWeb.taller1.repositories.StudentRepository;
 
 public class AssessmentRepositoryTest extends AbstractRepositoryIT {
 
