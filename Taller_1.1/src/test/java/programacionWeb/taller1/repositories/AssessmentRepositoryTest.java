@@ -13,7 +13,7 @@ import programacionWeb.taller1.entities.Assessment;
 import programacionWeb.taller1.entities.Course;
 import programacionWeb.taller1.entities.Student;
 
-public class AssessmentRepositoryTest extends AbstractRepositoryIT {
+class AssessmentRepositoryTest extends AbstractRepositoryIT {
 
     @Autowired
     private AssessmentRepository assessmentRepository;

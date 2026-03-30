@@ -11,7 +11,7 @@ import org.springframework.data.domain.Pageable;
 import programacionWeb.taller1.entities.Course;
 import programacionWeb.taller1.entities.Instructor;
 
-public class CourseRepositoryTest extends AbstractRepositoryIT {
+class CourseRepositoryTest extends AbstractRepositoryIT {
 
     @Autowired
     private CourseRepository courseRepository;

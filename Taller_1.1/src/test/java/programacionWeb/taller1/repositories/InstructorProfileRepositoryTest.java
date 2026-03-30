@@ -11,7 +11,7 @@ import org.springframework.data.domain.Pageable;
 import programacionWeb.taller1.entities.Instructor;
 import programacionWeb.taller1.entities.InstructorProfile;
 
-public class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
+class InstructorProfileRepositoryTest extends AbstractRepositoryIT {
 
     @Autowired
     private InstructorProfileRepository instructorProfileRepository;

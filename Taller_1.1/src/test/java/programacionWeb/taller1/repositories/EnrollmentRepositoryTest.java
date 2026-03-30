@@ -14,7 +14,7 @@ import programacionWeb.taller1.entities.Enrollment;
 import programacionWeb.taller1.entities.Student;
 import programacionWeb.taller1.entities.dto.CourseEnrollmentStats;
 
-public class EnrollmentRepositoryTest extends AbstractRepositoryIT {
+class EnrollmentRepositoryTest extends AbstractRepositoryIT {
 
     @Autowired
     private EnrollmentRepository enrollmentRepository;
