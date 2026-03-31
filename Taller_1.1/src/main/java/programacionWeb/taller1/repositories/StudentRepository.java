@@ -13,6 +13,6 @@ public interface StudentRepository extends JpaRepository<Student, UUID> {
     Page<Student> findByFullNameContainingIgnoreCase(String fullName, Pageable pageable);
     
     Optional<Student> findByEmail(String email);
-    
+
     boolean existsByEmail(String email);
 }
