@@ -1,28 +1,30 @@
 package programacionWeb.taller1.services;
 
+import java.time.Instant;
+import java.util.Optional;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.junit.jupiter.MockitoExtension;
 import org.mapstruct.factory.Mappers;
+import static org.mockito.ArgumentMatchers.any;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import org.mockito.Spy;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+import programacionWeb.taller1.api.dto.AssessmentDtos.AssessmentCreateRequest;
+import programacionWeb.taller1.entities.Assessment;
+import programacionWeb.taller1.entities.Course;
+import programacionWeb.taller1.entities.Student;
 import programacionWeb.taller1.repositories.AssessmentRepository;
 import programacionWeb.taller1.repositories.CourseRepository;
 import programacionWeb.taller1.repositories.StudentRepository;
 import programacionWeb.taller1.services.mapper.AssessmentMapper;
-import programacionWeb.taller1.api.dto.AssessmentDtos.*;
-import programacionWeb.taller1.entities.Student;
-import programacionWeb.taller1.entities.Course;
-import programacionWeb.taller1.entities.Assessment;
-import static org.junit.jupiter.api.Assertions.*;
-
-import java.time.Instant;
-import java.util.UUID;
-import java.util.Optional;
-
-import org.mockito.*;
-
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AssessmentServiceImplTest {
@@ -33,8 +35,10 @@ class AssessmentServiceImplTest {
     private StudentRepository studentRepository;
     @Mock
     private CourseRepository courseRepository;
+    
     @InjectMocks
     private AssessmentServiceImpl assessmentService;
+    
     @Spy private AssessmentMapper assessmentMapper = Mappers.getMapper(AssessmentMapper.class);
 
     @Test
@@ -72,7 +76,10 @@ class AssessmentServiceImplTest {
 
     @Test
     void shouldDelete() {
+        var id = UUID.randomUUID();
+        assessmentService.delete(id);
 
+        verify(assessmentRepository).deleteById(id);
     }
 
     @Test
