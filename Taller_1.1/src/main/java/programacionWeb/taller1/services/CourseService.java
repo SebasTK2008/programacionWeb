@@ -9,7 +9,7 @@ import programacionWeb.taller1.api.dto.CourseDtos.CourseResponse;
 
 public interface CourseService {
     
-    CourseResponse createCourse(CourseRequest request);
+    CourseResponse createCourse(CourseRequest request, UUID instructorId);
     CourseResponse getCourseById(UUID id);
     CourseResponse updateCourse(UUID id, CourseRequest request);
     void deleteCourse(UUID id);
