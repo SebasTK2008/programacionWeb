@@ -10,7 +10,7 @@ import programacionWeb.taller1.api.dto.EnrollmentDtos.EnrollmentResponse;
 public interface EnrollmentService{
     EnrollmentResponse createEnrollment(EnrollmentCreateRequest request);
     EnrollmentResponse getEnrollmentById(UUID id);
-    void deleteEnrollment(UUID id);
+    void delete(UUID id);
     Page<EnrollmentResponse> findByEnrolledAtAfter(Instant date, Pageable pageable);
     Page<EnrollmentResponse> findByStudentId(UUID studentId, Pageable pageable);
     Page<EnrollmentResponse> findByCourseId(UUID courseId, Pageable pageable);

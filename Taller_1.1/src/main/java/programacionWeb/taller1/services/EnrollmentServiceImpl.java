@@ -39,7 +39,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 
     @Override
     @Transactional
-    public void deleteEnrollment(UUID id) {
+    public void delete(UUID id) {
         Enrollment enrollment = enrollmentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Inscripción no encontrada"));
         enrollmentRepository.delete(enrollment);   
     }
