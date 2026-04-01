@@ -27,10 +27,10 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, UUID> {
     Page<Enrollment> findByEnrolledAtAfter(Instant date, Pageable pageable);
 
     // ¿Un estudiante tiene inscripciones en un curso especifico?
-   // Page<Enrollment> findByStudent_IdAndCourse_Id(UUID studentId, UUID courseId, Pageable pageable);
+   Page<Enrollment> findByStudent_IdAndCourse_Id(UUID studentId, UUID courseId, Pageable pageable);
 
     // Inscripciones de un estudiante con cierto estado
-    //Page<Enrollment> findByStudent_IdAndStatus(UUID studentId, String status, Pageable pageable);
+    Page<Enrollment> findByStudent_IdAndStatus(UUID studentId, String status, Pageable pageable);
 
     /* Metodo para obtener el conteo de estudiantes inscritos en cada curso,
     el metodo agrupa por id y titulo */
