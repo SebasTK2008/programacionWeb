@@ -9,12 +9,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 
-import programacionWeb.taller1.api.dto.InstructorProfileDtos.InstructorProfileCreateRequest;
-import programacionWeb.taller1.api.dto.InstructorProfileDtos.InstructorProfileResponse;
+import programacionWeb.taller1.api.dto.InstructorProfileDtos.*;
 import programacionWeb.taller1.repositories.InstructorProfileRepository;
 import programacionWeb.taller1.repositories.InstructorRepository;
 import programacionWeb.taller1.services.mapper.InstructorProfileMapper;
-import programacionWeb.taller1.api.dto.InstructorProfileDtos.*;
 import programacionWeb.taller1.entities.InstructorProfile;
 
 @Service
