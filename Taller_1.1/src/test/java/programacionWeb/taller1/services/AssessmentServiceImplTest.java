@@ -14,8 +14,7 @@ import org.mapstruct.factory.Mappers;
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
@@ -53,8 +52,9 @@ class AssessmentServiceImplTest {
         var studentId = UUID.randomUUID();
         var courseId = UUID.randomUUID();
         var assessmentId = UUID.randomUUID();
+        var takenAt = Instant.now();
 
-        var request = new AssessmentCreateRequest("Quiz", 90, Instant.now());
+        var request = new AssessmentCreateRequest("Quiz", 90, takenAt);
         var student = Student.builder().id(studentId).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
 
@@ -75,6 +75,7 @@ class AssessmentServiceImplTest {
         assertEquals(90, response.score());
         assertEquals(studentId, response.studentId());
         assertEquals(courseId, response.courseId());
+        assertEquals(takenAt, response.takenAt());
 
         verify(studentRepository).findById(studentId);
         verify(courseRepository).findById(courseId);
@@ -92,10 +93,12 @@ class AssessmentServiceImplTest {
     @Test
     void shouldFindByCourseId() {
         UUID courseId = UUID.randomUUID();
+        Pageable pageable = PageRequest.of(0,10);
+
         var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
-        Pageable pageable = PageRequest.of(0,10);
-        var assessment= Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+        var assessment = Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+
         Page<Assessment> page= new PageImpl<>(List.of(assessment), pageable, 1);
 
         when(assessmentRepository.findByCourse_Id(courseId, pageable)).thenReturn(page);
@@ -109,23 +112,25 @@ class AssessmentServiceImplTest {
         assertEquals(response.getContent().get(0).courseId(), course.getId());
         assertEquals(response.getContent().get(0).type(), assessment.getType());
         assertEquals(response.getContent().get(0).score(), assessment.getScore());
-        verify(assessmentRepository).findByCourse_Id(courseId, pageable);
-        
+        assertEquals(response.getContent().get(0).takenAt(), assessment.getTakenAt());
 
+        verify(assessmentRepository).findByCourse_Id(courseId, pageable);
     }
 
     @Test
     void shouldFindByStudentFullName() {
         UUID courseId = UUID.randomUUID();
+        Pageable pageable = PageRequest.of(0,10);
+
         var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
-        Pageable pageable = PageRequest.of(0,10);
         var assessment= Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+        
         Page<Assessment> page= new PageImpl<>(List.of(assessment), pageable, 1);
 
         when(assessmentRepository.findByStudent_FullName("John Doe", pageable)).thenReturn(page);
 
-        var response= assessmentService.findByStudentFullName(student.getFullName(), pageable);
+        var response = assessmentService.findByStudentFullName(student.getFullName(), pageable);
 
         assertNotNull(response);
         assertThat(response.getTotalElements()).isEqualTo(1);
@@ -134,19 +139,20 @@ class AssessmentServiceImplTest {
         assertEquals(response.getContent().get(0).courseId(), course.getId());
         assertEquals(response.getContent().get(0).type(), assessment.getType());
         assertEquals(response.getContent().get(0).score(), assessment.getScore());
+        assertEquals(response.getContent().get(0).takenAt(), assessment.getTakenAt());
 
         verify(assessmentRepository).findByStudent_FullName(student.getFullName(), pageable);
-        
-
     }
 
     @Test
     void shouldFindByStudentIdAndScoreGreaterThanEqual() {
         UUID courseId = UUID.randomUUID();
+        Pageable pageable = PageRequest.of(0,10);
+
         var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
-        Pageable pageable = PageRequest.of(0,10);
         var assessment= Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+        
         Page<Assessment> page= new PageImpl<>(List.of(assessment), pageable, 1);
 
         when(assessmentRepository.findByStudent_IdAndScoreGreaterThanEqual(student.getId(), assessment.getScore(), pageable)).thenReturn(page);
@@ -160,18 +166,20 @@ class AssessmentServiceImplTest {
         assertEquals(response.getContent().get(0).courseId(), course.getId());
         assertEquals(response.getContent().get(0).type(), assessment.getType());
         assertEquals(response.getContent().get(0).score(), assessment.getScore());
+        assertEquals(response.getContent().get(0).takenAt(), assessment.getTakenAt());
 
         verify(assessmentRepository).findByStudent_IdAndScoreGreaterThanEqual(student.getId(), assessment.getScore(), pageable);
-
     }
 
     @Test
     void shouldFindByStudentIdAndType() {
         UUID courseId = UUID.randomUUID();
+        Pageable pageable = PageRequest.of(0,10);
+
         var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
-        Pageable pageable = PageRequest.of(0,10);
         var assessment= Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+        
         Page<Assessment> page= new PageImpl<>(List.of(assessment), pageable, 1);
         
         when(assessmentRepository.findByStudent_IdAndType(student.getId(), assessment.getType(), pageable)).thenReturn(page);
@@ -185,19 +193,21 @@ class AssessmentServiceImplTest {
         assertEquals(response.getContent().get(0).courseId(), course.getId());
         assertEquals(response.getContent().get(0).type(), assessment.getType());
         assertEquals(response.getContent().get(0).score(), assessment.getScore());
+        assertEquals(response.getContent().get(0).takenAt(), assessment.getTakenAt());
 
         verify(assessmentRepository).findByStudent_IdAndType(student.getId(), assessment.getType(), pageable);
-
     }
 
     @Test
     void shouldFindByTakenAtBetween() {
         UUID courseId = UUID.randomUUID();
+        Pageable pageable = PageRequest.of(0,10);
         var startDate = Instant.now().minusSeconds(3600);
+
         var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
-        Pageable pageable = PageRequest.of(0,10);
         var assessment= Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+        
         Page<Assessment> page= new PageImpl<>(List.of(assessment), pageable, 1);
         
         when(assessmentRepository.findByTakenAtBetween(startDate, assessment.getTakenAt(), pageable)).thenReturn(page);
@@ -211,18 +221,20 @@ class AssessmentServiceImplTest {
         assertEquals(response.getContent().get(0).courseId(), course.getId());
         assertEquals(response.getContent().get(0).type(), assessment.getType());
         assertEquals(response.getContent().get(0).score(), assessment.getScore());
+        assertEquals(response.getContent().get(0).takenAt(), assessment.getTakenAt());
 
         verify(assessmentRepository).findByTakenAtBetween(startDate, assessment.getTakenAt(), pageable);
-
     }
 
     @Test
     void shouldFindByType() {
         UUID courseId = UUID.randomUUID();
+        Pageable pageable = PageRequest.of(0,10);
+
         var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
-        Pageable pageable = PageRequest.of(0,10);
         var assessment= Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+        
         Page<Assessment> page= new PageImpl<>(List.of(assessment), pageable, 1);
         
         when(assessmentRepository.findByType(assessment.getType(), pageable)).thenReturn(page);
@@ -236,18 +248,18 @@ class AssessmentServiceImplTest {
         assertEquals(response.getContent().get(0).courseId(), course.getId());
         assertEquals(response.getContent().get(0).type(), assessment.getType());
         assertEquals(response.getContent().get(0).score(), assessment.getScore());
+        assertEquals(response.getContent().get(0).takenAt(), assessment.getTakenAt());
 
         verify(assessmentRepository).findByType(assessment.getType(), pageable);
-
     }
 
     @Test
     void shouldGetAssessment() {
         UUID courseId = UUID.randomUUID();
+
         var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
         var assessment= Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
-        
         
         when(assessmentRepository.findById(assessment.getId())).thenReturn(Optional.of(assessment));
 
@@ -259,9 +271,8 @@ class AssessmentServiceImplTest {
         assertEquals(response.courseId(), course.getId());
         assertEquals(response.type(), assessment.getType());
         assertEquals(response.score(), assessment.getScore());
+        assertEquals(response.takenAt(), assessment.getTakenAt());
+
         verify(assessmentRepository).findById(assessment.getId());
     }
-
-
-    //hola hola hola que pasa?
 }

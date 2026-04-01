@@ -188,17 +188,18 @@ class AssessmentRepositoryTest extends AbstractRepositoryIT {
     @DisplayName("Assessment: encuentra por rango entre dos fechas")
     void shouldFindByTakenAtBetween() {
         // Given
-        var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build());
-        var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").build());
-        var assessment = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).takenAt(Instant.now().minusSeconds(2000)).build());
+        var instantNow = Instant.now();
+        var student = studentRepository.save(Student.builder().fullName("John Doe").email("john.doe@example.com").createdAt(instantNow).build());
+        var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(instantNow).status("Open").build());
+        var assessment = assessmentRepository.save(Assessment.builder().score(85).type("Exam").student(student).course(course).takenAt(instantNow.minusSeconds(2000)).build());
 
         // When
-        var found = assessmentRepository.findByTakenAtBetween(Instant.now().minusSeconds(3000), Instant.now(), Pageable.ofSize(1));
+        var found = assessmentRepository.findByTakenAtBetween(instantNow.minusSeconds(3000), instantNow, Pageable.ofSize(1));
 
          // Then
         assertThat(found).hasSize(1);
         assertThat(found).extracting(Assessment::getId).containsExactly(assessment.getId());
-        assertThat(found).extracting(Assessment::getTakenAt).allMatch(takenAt -> takenAt.isAfter(Instant.now().minusSeconds(3000)) && takenAt.isBefore(Instant.now()));
+        assertThat(found).extracting(Assessment::getTakenAt).allMatch(takenAt -> takenAt.isAfter(instantNow.minusSeconds(3000)) && takenAt.isBefore(instantNow));
     }
 
     @Test
