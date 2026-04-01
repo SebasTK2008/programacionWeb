@@ -9,7 +9,7 @@ public interface LessonMapper {
 
     @Mapping(target = "id", ignore= true)
     @Mapping(target = "course", ignore= true)
-    Lesson toEntity(LessonRequest request);
+    Lesson toEntity(LessonCreateRequest request);
 
 
     @Mapping(target = "courseId", source = "course.id")

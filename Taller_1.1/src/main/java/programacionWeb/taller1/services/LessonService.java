@@ -8,7 +8,6 @@ import org.springframework.data.domain.Pageable;
 import programacionWeb.taller1.api.dto.LessonDtos.LessonResponse;
 
 public interface LessonService {
-    
     LessonResponse createLesson(LessonResponse request, UUID courseId);
     void deleteLesson(String id);
     LessonResponse getLessonById(UUID id);

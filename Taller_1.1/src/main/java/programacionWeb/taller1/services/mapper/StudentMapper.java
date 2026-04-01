@@ -4,8 +4,6 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import programacionWeb.taller1.api.dto.StudentDtos.*;
-import programacionWeb.taller1.api.dto.StudentDtos.StudentRequest;
-import programacionWeb.taller1.api.dto.StudentDtos.StudentResponse;
 import programacionWeb.taller1.entities.Student;
 
 @Mapper (componentModel = "spring")

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
-import programacionWeb.taller1.api.dto.CourseDtos.CourseRequest;
+import programacionWeb.taller1.api.dto.CourseDtos.CourseCreateRequest;
 import programacionWeb.taller1.api.dto.CourseDtos.CourseResponse;
 import programacionWeb.taller1.entities.Course;
 import programacionWeb.taller1.entities.Instructor;
@@ -27,7 +27,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     @Transactional
-    public CourseResponse createCourse(CourseRequest request, UUID instructorId) {
+    public CourseResponse createCourse(CourseCreateRequest request, UUID instructorId) {
         
         Course course = courseMapper.toEntity(request);
         course.setCreatedAt(Instant.now());
@@ -49,7 +49,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     @Transactional
-    public CourseResponse updateCourse(UUID id, CourseRequest request) {
+    public CourseResponse updateCourse(UUID id, CourseCreateRequest request) {
          
         Course course = courseMapper.toEntity(request);
         Course existingCourse = courseRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado"));
