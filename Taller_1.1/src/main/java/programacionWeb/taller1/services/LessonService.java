@@ -9,7 +9,7 @@ import programacionWeb.taller1.api.dto.LessonDtos.LessonRequest;
 import programacionWeb.taller1.api.dto.LessonDtos.LessonResponse;
 public interface LessonService {
     LessonResponse createLesson(LessonRequest request, UUID courseId);
-    void deleteLesson(UUID id);
+    void delete(UUID id);
     LessonResponse getLessonById(UUID id);
     Page<LessonResponse> findByCourseTitleIgnoreCase(String courseTitle, Pageable pageable);
     Page<LessonResponse> findByTitleContainingIgnoreCase(String title, Pageable pageable);

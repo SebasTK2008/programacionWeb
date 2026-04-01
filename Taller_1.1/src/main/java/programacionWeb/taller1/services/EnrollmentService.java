@@ -7,7 +7,7 @@ import java.time.Instant;
 import programacionWeb.taller1.api.dto.EnrollmentDtos.*;
 
 public interface EnrollmentService{
-    EnrollmentResponse createEnrollment(EnrollmentCreateRequest request);
+    EnrollmentResponse createEnrollment(EnrollmentCreateRequest request, UUID studentId, UUID courseId);
     EnrollmentResponse getEnrollmentById(UUID id);
     void delete(UUID id);
     Page<EnrollmentResponse> findByEnrolledAtAfter(Instant date, Pageable pageable);

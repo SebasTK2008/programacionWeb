@@ -34,7 +34,7 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, UUID> {
 
     /* Metodo para obtener el conteo de estudiantes inscritos en cada curso,
     el metodo agrupa por id y titulo */
-    @Query("SELECT new programacionWeb.taller1.api.dto.CourseDtos$CourseEnrollmentStatsResponse(c.id, c.title, COUNT(DISTINCT e.student.id))" +
+    @Query("SELECT new programacionWeb.taller1.api.dto.EnrollmentDtos$CourseEnrollmentStatsResponse(c.id, c.title, COUNT(DISTINCT e.student.id))" +
            " FROM Enrollment e JOIN e.course c" + 
            " GROUP BY c.id, c.title" +
            " ORDER BY COUNT(DISTINCT e.student.id) DESC")

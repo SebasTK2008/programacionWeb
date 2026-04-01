@@ -53,7 +53,7 @@ public class EnrollmentServiceImplTest {
         var studentId = UUID.randomUUID();
         var courseId = UUID.randomUUID();
 
-        var request = new EnrollmentCreateRequest("Pending", null, studentId, courseId);
+        var request = new EnrollmentCreateRequest("Pending", null);
         var student = Student.builder().id(studentId).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
 
@@ -65,7 +65,7 @@ public class EnrollmentServiceImplTest {
         when(studentRepository.findById(studentId)).thenReturn(Optional.of(student));
         when(courseRepository.findById(courseId)).thenReturn(Optional.of(course));
 
-        var response = enrollmentService.createEnrollment(request);
+        var response = enrollmentService.createEnrollment(request, studentId, courseId);
 
         assertNotNull(response);
         assertEquals(enrollmentId, response.id());

@@ -15,6 +15,8 @@ import programacionWeb.taller1.repositories.CourseRepository;
 import programacionWeb.taller1.repositories.EnrollmentRepository;
 import programacionWeb.taller1.repositories.StudentRepository;
 import programacionWeb.taller1.services.mapper.EnrollmentMapper;
+import programacionWeb.taller1.entities.Student;
+import programacionWeb.taller1.entities.Course;
 
 @Service
 @AllArgsConstructor
@@ -28,12 +30,16 @@ public class EnrollmentServiceImpl implements EnrollmentService {
     
     @Override
     @Transactional
-    public EnrollmentResponse createEnrollment(EnrollmentCreateRequest request) {
-        Enrollment enrollment =enrollmentMapper.toEntity(request);
-        enrollment.setStudent(studentRepository.findById(request.studentId()).orElseThrow(() -> new IllegalArgumentException("Estudiante no encontrado")));
-        enrollment.setCourse(courseRepository.findById(request.courseId()).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado")));
-        
-        return enrollmentMapper.toResponse(enrollmentRepository.save(enrollment));
+    public EnrollmentResponse createEnrollment(EnrollmentCreateRequest request, UUID studentId, UUID courseId) {
+        Enrollment enrollment = enrollmentMapper.toEntity(request);
+        Student student = studentRepository.findById(studentId).orElseThrow(() -> new IllegalArgumentException("Estudiante no encontrado"));
+        Course course = courseRepository.findById(courseId).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado"));
+
+        enrollment.setStudent(student);
+        enrollment.setCourse(course);
+
+        Enrollment saved = enrollmentRepository.save(enrollment);
+        return enrollmentMapper.toResponse(saved);
     }
 
     @Override

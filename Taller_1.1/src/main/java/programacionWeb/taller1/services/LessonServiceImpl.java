@@ -14,6 +14,8 @@ import programacionWeb.taller1.entities.Lesson;
 import programacionWeb.taller1.repositories.CourseRepository;
 import programacionWeb.taller1.repositories.LessonRepository;
 import programacionWeb.taller1.services.mapper.LessonMapper;
+import programacionWeb.taller1.entities.Course;
+
 @Service
 @RequiredArgsConstructor
 public class LessonServiceImpl implements LessonService {
@@ -26,16 +28,19 @@ public class LessonServiceImpl implements LessonService {
     @Transactional
     public LessonResponse createLesson(LessonRequest request, UUID courseId) {
         Lesson lesson = lessonMapper.toEntity(request);
-        lesson.setCourse(courseRepository.findById(courseId).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado")));
-        Lesson saved = lessonRepository.save(lesson);
+        Course course = courseRepository.findById(courseId).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado"));
+        
+        lesson.setCourse(course);
 
+        Lesson saved = lessonRepository.save(lesson);
         return lessonMapper.toResponse(saved);
     }
 
     @Override
     @Transactional
-    public void deleteLesson(UUID id) {
-        lessonRepository.deleteById(id);
+    public void delete(UUID id) {
+        var lesson = lessonRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Lección no encontrada"));
+        lessonRepository.delete(lesson);
     }
 
     @Override
@@ -54,14 +59,14 @@ public class LessonServiceImpl implements LessonService {
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<LessonResponse> findByTitleContainingIgnoreCase(String title, Pageable pageable) {
         return lessonRepository.findByTitleContainingIgnoreCase(title, pageable)
                 .map(lessonMapper::toResponse);
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<LessonResponse> findAllLessonsByCourseOrderByOrderIndex(UUID courseId, Pageable pageable) {
         return lessonRepository.findAllLessonsByCourseOrderByOrderIndex(courseId, pageable)
                 .map(lessonMapper::toResponse);
