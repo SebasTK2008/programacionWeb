@@ -36,7 +36,7 @@ public class StudentServiceImpl implements StudentService{
 
      @Override
     @Transactional(readOnly = true)
-    public StudentResponse getStudentById(UUID id){
+    public StudentResponse getStudent(UUID id){
         Student student = studentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Estudiante no encontrado"));
         return studentMapper.toResponse(student);
     }

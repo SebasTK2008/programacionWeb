@@ -283,7 +283,7 @@ public class EnrollmentServiceImplTest {
     
         when(enrollmentRepository.findById(id)).thenReturn(Optional.of(enrollment));
 
-        var response = enrollmentService.getEnrollmentById(id);
+        var response = enrollmentService.getEnrollment(id);
 
         assertNotNull(response);
         assertEquals(enrollment.getId(), response.id());

@@ -133,7 +133,7 @@ public class StudentServiceImplTest {
 
         when(studentRepository.findById(id)).thenReturn(Optional.of(student));
 
-        var response = studentService.getStudentById(id);
+        var response = studentService.getStudent(id);
 
         assertNotNull(response);
         assertEquals(id, response.id());

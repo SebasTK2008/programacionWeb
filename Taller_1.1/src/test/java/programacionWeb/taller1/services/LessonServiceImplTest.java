@@ -168,7 +168,7 @@ public class LessonServiceImplTest {
         
         when(lessonRepository.findById(id)).thenReturn(Optional.of(lesson));
 
-        var response = lessonService.getLessonById(id);
+        var response = lessonService.getLesson(id);
 
         assertNotNull(response);
         assertEquals(lesson.getId(), response.id());

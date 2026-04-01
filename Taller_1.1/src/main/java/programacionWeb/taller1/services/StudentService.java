@@ -9,7 +9,7 @@ import programacionWeb.taller1.api.dto.StudentDtos.*;
 
 public interface StudentService {
     StudentResponse createStudent(StudentCreateRequest request);
-    StudentResponse getStudentById(UUID id);
+    StudentResponse getStudent(UUID id);
     StudentResponse updateStudent(UUID id, StudentCreateRequest request);
     void delete(UUID id);
     Page<StudentResponse> findByFullNameContainingIgnoreCase(String fullName, Pageable pageable);

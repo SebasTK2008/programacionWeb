@@ -9,7 +9,6 @@ import programacionWeb.taller1.entities.InstructorProfile;
 
 @Mapper(componentModel = "spring")
 public interface InstructorProfileMapper {
-    
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "instructor", ignore= true)
     InstructorProfile toEntity(InstructorProfileCreateRequest request);

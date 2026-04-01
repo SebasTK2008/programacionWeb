@@ -45,7 +45,7 @@ public class LessonServiceImpl implements LessonService {
 
     @Override
     @Transactional(readOnly = true)
-    public LessonResponse getLessonById(UUID id) {
+    public LessonResponse getLesson(UUID id) {
         Lesson lesson = lessonRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Lección no encontrada"));
 
         return lessonMapper.toResponse(lesson);

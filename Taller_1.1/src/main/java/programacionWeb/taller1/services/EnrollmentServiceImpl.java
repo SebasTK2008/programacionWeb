@@ -101,7 +101,7 @@ public class EnrollmentServiceImpl implements EnrollmentService {
 
     @Override
     @Transactional(readOnly = true)
-    public EnrollmentResponse getEnrollmentById(UUID id) {
+    public EnrollmentResponse getEnrollment(UUID id) {
         Enrollment enrollment = enrollmentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Inscripción no encontrada"));
         return enrollmentMapper.toResponse(enrollment);
     }
