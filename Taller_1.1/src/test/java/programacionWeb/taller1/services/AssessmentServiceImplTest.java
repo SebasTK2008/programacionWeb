@@ -17,10 +17,8 @@ import org.mockito.Mock;
 import static org.mockito.Mockito.*;
 import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 
 import programacionWeb.taller1.api.dto.AssessmentDtos.AssessmentCreateRequest;
 import programacionWeb.taller1.entities.Assessment;
@@ -84,10 +82,17 @@ class AssessmentServiceImplTest {
 
     @Test
     void shouldDelete() {
-        var id = UUID.randomUUID();
-        assessmentService.delete(id);
+        var courseId = UUID.randomUUID();
 
-        verify(assessmentRepository).deleteById(id);
+        var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
+        var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
+        var assessment = Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+
+        when(assessmentRepository.findById(assessment.getId())).thenReturn(Optional.of(assessment));
+
+        assessmentService.delete(assessment.getId());
+
+        verify(assessmentRepository).delete(assessment);
     }
 
     @Test
