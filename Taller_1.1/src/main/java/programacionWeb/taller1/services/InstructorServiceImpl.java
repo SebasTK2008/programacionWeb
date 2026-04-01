@@ -58,7 +58,7 @@ public class InstructorServiceImpl implements InstructorService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<InstructorResponse> findByFullNameIgnoreCase(String fullName, Pageable pageable) {
+    public Page<InstructorResponse> findByFullNameContainingIgnoreCase(String fullName, Pageable pageable) {
         return instructorRepository.findByFullNameContainingIgnoreCase(fullName, pageable)
                 .map(instructorMapper::toResponse);
     }

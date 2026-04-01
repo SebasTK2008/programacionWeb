@@ -93,9 +93,9 @@ public class InstructorProfileServiceImplTest {
 
         when(instructorProfileRepository.existsByPhoneNumber(instructorProfile.getPhoneNumber())).thenReturn(true);
 
-        var result = instructorProfileService.existsByPhoneNumber(instructorProfile.getPhoneNumber());
+        var response = instructorProfileService.existsByPhoneNumber(instructorProfile.getPhoneNumber());
 
-        assertEquals(true, result);
+        assertEquals(true, response);
         verify(instructorProfileRepository).existsByPhoneNumber(instructorProfile.getPhoneNumber());
     }
 

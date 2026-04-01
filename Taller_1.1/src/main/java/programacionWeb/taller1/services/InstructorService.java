@@ -10,7 +10,7 @@ public interface InstructorService {
     InstructorResponse createInstructor(InstructorCreateRequest request, UUID instructorProfileId);
     InstructorResponse getInstructor(UUID id);
     void delete(UUID id);
-    Page<InstructorResponse> findByFullNameIgnoreCase(String fullName, Pageable pageable);
+    Page<InstructorResponse> findByFullNameContainingIgnoreCase(String fullName, Pageable pageable);
     Optional<InstructorResponse> findByEmail(String email);
     boolean existsByEmail(String email);
 }
