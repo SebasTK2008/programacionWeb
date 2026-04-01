@@ -163,7 +163,7 @@ class CourseRepositoryTest extends AbstractRepositoryIT {
         var course = courseRepository.save(Course.builder().title("Java Course").active(true).createdAt(Instant.now()).status("Open").instructor(instructor).build());
 
         // When
-        var found = courseRepository.findByInstructor_id(instructor.getId(), Pageable.ofSize(1));
+        var found = courseRepository.findByInstructor_Id(instructor.getId(), Pageable.ofSize(1));
 
         // Then
         assertThat(found).hasSize(1);

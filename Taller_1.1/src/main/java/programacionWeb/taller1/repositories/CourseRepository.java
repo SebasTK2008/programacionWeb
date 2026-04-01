@@ -16,7 +16,7 @@ public interface CourseRepository extends JpaRepository<Course, UUID> {
     
     Page<Course> findByInstructor_FullName(String fullName, Pageable pageable);
 
-    Page<Course> findByInstructor_id(UUID instructorId, Pageable pageable);
+    Page<Course> findByInstructor_Id(UUID instructorId, Pageable pageable);
 
     Page<Course> findByStatus(String status, Pageable pageable);
 

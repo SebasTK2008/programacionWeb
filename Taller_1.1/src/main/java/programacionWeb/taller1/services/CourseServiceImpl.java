@@ -50,7 +50,6 @@ public class CourseServiceImpl implements CourseService {
     @Override
     @Transactional
     public CourseResponse updateCourse(UUID id, CourseCreateRequest request) {
-         
         Course course = courseMapper.toEntity(request);
         Course existingCourse = courseRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado"));
         course.setUpdatedAt(Instant.now());
@@ -58,7 +57,6 @@ public class CourseServiceImpl implements CourseService {
         Course saved = courseRepository.save(course);
 
         return courseMapper.toResponse(saved);
-        
     }
 
     @Override
@@ -71,29 +69,25 @@ public class CourseServiceImpl implements CourseService {
     @Override
     @Transactional
     public Page<CourseResponse> findByActiveTrue(Pageable pageable) {
-        
         return courseRepository.findByActiveTrue(pageable).map(courseMapper::toResponse);
     }
 
     @Override
     @Transactional  
     public Page<CourseResponse> findByTitleContainingIgnoreCase(String title, Pageable pageable) {
-        
         return courseRepository.findByTitleContainingIgnoreCase(title, pageable).map(courseMapper::toResponse);
     }
 
     @Override
     @Transactional
-    public Page<CourseResponse> findByInstructor_FullName(String fullName, Pageable pageable) {
-        
+    public Page<CourseResponse> findByInstructorFullName(String fullName, Pageable pageable) {
         return courseRepository.findByInstructor_FullName(fullName, pageable).map(courseMapper::toResponse);
     }
 
     @Override
     @Transactional
-    public Page<CourseResponse> findByInstructor_id(UUID instructorId, Pageable pageable) {
-        
-        return courseRepository.findByInstructor_id(instructorId, pageable).map(courseMapper::toResponse);
+    public Page<CourseResponse> findByInstructorId(UUID instructorId, Pageable pageable) {
+        return courseRepository.findByInstructor_Id(instructorId, pageable).map(courseMapper::toResponse);
     }
 
     @Override
@@ -108,7 +102,7 @@ public class CourseServiceImpl implements CourseService {
 
     @Override
     @Transactional
-    public Page<CourseResponse> findByInstructor_IdAndStatus(UUID instructorId, String status, Pageable pageable) {
+    public Page<CourseResponse> findByInstructorIdAndStatus(UUID instructorId, String status, Pageable pageable) {
         
         return courseRepository.findByInstructor_IdAndStatus(instructorId, status, pageable).map(courseMapper::toResponse);
     }

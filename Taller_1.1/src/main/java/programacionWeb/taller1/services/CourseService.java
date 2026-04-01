@@ -14,9 +14,9 @@ public interface CourseService {
     void deleteCourse(UUID id);
     Page<CourseResponse> findByActiveTrue(Pageable pageable);
     Page<CourseResponse> findByTitleContainingIgnoreCase(String title, Pageable pageable);
-    Page<CourseResponse> findByInstructor_FullName(String fullName, Pageable pageable);
-    Page<CourseResponse> findByInstructor_id(UUID instructorId, Pageable pageable);
+    Page<CourseResponse> findByInstructorFullName(String fullName, Pageable pageable);
+    Page<CourseResponse> findByInstructorId(UUID instructorId, Pageable pageable);
     Page<CourseResponse> findByStatus(String status, Pageable pageable);
-    Page<CourseResponse> findByInstructor_IdAndStatus(UUID instructorId, String status, Pageable pageable);
+    Page<CourseResponse> findByInstructorIdAndStatus(UUID instructorId, String status, Pageable pageable);
     Page<CourseResponse> findActiveCoursesByStatus(String status, Pageable pageable);
 }

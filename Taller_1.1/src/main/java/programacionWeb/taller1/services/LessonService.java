@@ -11,7 +11,7 @@ public interface LessonService {
     LessonResponse createLesson(LessonResponse request, UUID courseId);
     void deleteLesson(String id);
     LessonResponse getLessonById(UUID id);
-    Page<LessonResponse> findByCourse_TitleIgnoreCase(String courseTitle, Pageable pageable);
+    Page<LessonResponse> findByCourseTitleIgnoreCase(String courseTitle, Pageable pageable);
     Page<LessonResponse> findByTitleContainingIgnoreCase(String title, Pageable pageable);
     Page<LessonResponse> findAllLessonsByCourseOrderByOrderIndex(String courseId, Pageable pageable);
 }
