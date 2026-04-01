@@ -48,7 +48,7 @@ public class EnrollmentServiceImplTest {
     private EnrollmentMapper enrollmentMapper = Mappers.getMapper(EnrollmentMapper.class);
 
     @Test
-    void shouldCreateEnrollment() {
+    void shouldCreateEnrollmentAndReturnResponseDto() {
         var enrollmentId = UUID.randomUUID();
         var studentId = UUID.randomUUID();
         var courseId = UUID.randomUUID();
@@ -91,6 +91,7 @@ public class EnrollmentServiceImplTest {
 
         enrollmentService.delete(id);
 
+        verify(enrollmentRepository).findById(id);
         verify(enrollmentRepository).delete(enrollment);
     }
 

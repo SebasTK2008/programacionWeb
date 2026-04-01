@@ -78,10 +78,11 @@ class CourseServiceImplTest {
         var instructor = Instructor.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
         var course = Course.builder().id(id).title("Course Title").status("Open").active(true).instructor(instructor).createdAt(Instant.now()).build();
 
-        when(courseRepository.findById(course.getId())).thenReturn(Optional.of(course));
+        when(courseRepository.findById(id)).thenReturn(Optional.of(course));
 
-        courseService.delete(course.getId());
+        courseService.delete(id);
 
+        verify(courseRepository).findById(id);
         verify(courseRepository).delete(course);
     }
 

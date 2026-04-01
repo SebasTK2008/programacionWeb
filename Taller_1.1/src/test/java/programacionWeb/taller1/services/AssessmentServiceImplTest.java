@@ -82,16 +82,17 @@ class AssessmentServiceImplTest {
 
     @Test
     void shouldDelete() {
-        var courseId = UUID.randomUUID();
+        var Id = UUID.randomUUID();
 
         var student = Student.builder().id(UUID.randomUUID()).fullName("John Doe").email("john.doe@example.com").createdAt(Instant.now()).build();
-        var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
-        var assessment = Assessment.builder().id(UUID.randomUUID()).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
+        var course = Course.builder().id(UUID.randomUUID()).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
+        var assessment = Assessment.builder().id(Id).type("Quiz").score(90).takenAt(Instant.now()).course(course).student(student).build();
 
-        when(assessmentRepository.findById(assessment.getId())).thenReturn(Optional.of(assessment));
+        when(assessmentRepository.findById(Id)).thenReturn(Optional.of(assessment));
 
-        assessmentService.delete(assessment.getId());
+        assessmentService.delete(Id);
 
+        verify(assessmentRepository).findById(Id);
         verify(assessmentRepository).delete(assessment);
     }
 
