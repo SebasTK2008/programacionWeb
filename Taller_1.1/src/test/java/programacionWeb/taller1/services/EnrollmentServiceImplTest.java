@@ -293,4 +293,24 @@ public class EnrollmentServiceImplTest {
 
         verify(enrollmentRepository).findById(id);
     }
+
+    @Test
+    void shouldCountEnrollmentsByCourse() {
+        var pageable = PageRequest.of(0, 10);
+
+        var stats = new CourseEnrollmentStatsResponse(UUID.randomUUID(), "Math 1", 5L);
+        var page = new PageImpl<>(List.of(stats), pageable, 1);
+
+        when(enrollmentRepository.countEnrollmentsByCourse(pageable)).thenReturn(page);
+
+        var response = enrollmentService.countEnrollmentsByCourse(pageable);
+
+        assertNotNull(response);
+        assertEquals(1, response.getTotalElements());
+        assertEquals(stats.courseId(), response.getContent().get(0).courseId());
+        assertEquals(stats.courseTitle(), response.getContent().get(0).courseTitle());
+        assertEquals(stats.enrollmentCount(), response.getContent().get(0).enrollmentCount());
+
+        verify(enrollmentRepository).countEnrollmentsByCourse(pageable);
+    }
 }

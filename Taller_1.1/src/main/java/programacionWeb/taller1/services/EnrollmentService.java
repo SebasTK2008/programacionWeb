@@ -4,8 +4,7 @@ import java.util.UUID;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import java.time.Instant;
-import programacionWeb.taller1.api.dto.EnrollmentDtos.EnrollmentCreateRequest;
-import programacionWeb.taller1.api.dto.EnrollmentDtos.EnrollmentResponse;
+import programacionWeb.taller1.api.dto.EnrollmentDtos.*;
 
 public interface EnrollmentService{
     EnrollmentResponse createEnrollment(EnrollmentCreateRequest request);
@@ -18,5 +17,5 @@ public interface EnrollmentService{
     Page<EnrollmentResponse> findByStudentFullName(String fullName, Pageable pageable);
     Page<EnrollmentResponse> findByCourseTitle(String title, Pageable pageable);
     Page<EnrollmentResponse> findByEnrolledAtBetween(Instant start, Instant end, Pageable pageable);
-   
+    Page<CourseEnrollmentStatsResponse> countEnrollmentsByCourse(Pageable pageable);
 }

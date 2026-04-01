@@ -8,8 +8,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import programacionWeb.taller1.api.dto.EnrollmentDtos.CourseEnrollmentStatsResponse;
 import programacionWeb.taller1.entities.Enrollment;
-import programacionWeb.taller1.entities.dto.CourseEnrollmentStats;
 
 public interface EnrollmentRepository extends JpaRepository<Enrollment, UUID> {
     Page<Enrollment> findByStudent_FullName(String fullName, Pageable pageable);
@@ -34,9 +34,9 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, UUID> {
 
     /* Metodo para obtener el conteo de estudiantes inscritos en cada curso,
     el metodo agrupa por id y titulo */
-    @Query("SELECT new programacionWeb.taller1.entities.dto.CourseEnrollmentStats(c.id, c.title, COUNT(DISTINCT e.student.id))" +
+    @Query("SELECT new programacionWeb.taller1.api.dto.CourseDtos$CourseEnrollmentStatsResponse(c.id, c.title, COUNT(DISTINCT e.student.id))" +
            " FROM Enrollment e JOIN e.course c" + 
            " GROUP BY c.id, c.title" +
            " ORDER BY COUNT(DISTINCT e.student.id) DESC")
-    Page<CourseEnrollmentStats> countEnrollmentsByCourse(Pageable pageable);
+    Page<CourseEnrollmentStatsResponse> countEnrollmentsByCourse(Pageable pageable);
 }

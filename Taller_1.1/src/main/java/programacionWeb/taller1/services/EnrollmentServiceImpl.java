@@ -9,8 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.AllArgsConstructor;
-import programacionWeb.taller1.api.dto.EnrollmentDtos.EnrollmentCreateRequest;
-import programacionWeb.taller1.api.dto.EnrollmentDtos.EnrollmentResponse;
+import programacionWeb.taller1.api.dto.EnrollmentDtos.*;
 import programacionWeb.taller1.entities.Enrollment;
 import programacionWeb.taller1.repositories.CourseRepository;
 import programacionWeb.taller1.repositories.EnrollmentRepository;
@@ -45,28 +44,28 @@ public class EnrollmentServiceImpl implements EnrollmentService {
     }
 
     @Override
-     @Transactional
+    @Transactional(readOnly = true)
     public Page<EnrollmentResponse> findByCourseId(UUID courseId, Pageable pageable) {
         
         return enrollmentRepository.findByCourse_Id(courseId, pageable).map(enrollmentMapper::toResponse);
     }
 
     @Override
-     @Transactional
+    @Transactional(readOnly = true)
     public Page<EnrollmentResponse> findByCourseTitle(String title, Pageable pageable) {
        
         return enrollmentRepository.findByCourse_Title(title, pageable).map(enrollmentMapper::toResponse);
     }
 
     @Override
-     @Transactional
+    @Transactional(readOnly = true)
     public Page<EnrollmentResponse> findByEnrolledAtAfter(Instant date, Pageable pageable) {
         
         return enrollmentRepository.findByEnrolledAtAfter(date, pageable).map(enrollmentMapper::toResponse);
     }
 
     @Override
-     @Transactional
+    @Transactional(readOnly = true)
     public Page<EnrollmentResponse> findByEnrolledAtBetween(Instant start, Instant end, Pageable pageable) {
         
         return enrollmentRepository.findByEnrolledAtBetween(start, end, pageable).map(enrollmentMapper::toResponse);
@@ -74,32 +73,36 @@ public class EnrollmentServiceImpl implements EnrollmentService {
     }
 
     @Override
-     @Transactional
+    @Transactional(readOnly = true)
     public Page<EnrollmentResponse> findByStatus(String status, Pageable pageable) {
         
         return enrollmentRepository.findByStatus(status, pageable).map(enrollmentMapper::toResponse);
     }
 
     @Override
-     @Transactional
+    @Transactional(readOnly = true)
     public Page<EnrollmentResponse> findByStudentFullName(String fullName, Pageable pageable) {
         
         return enrollmentRepository.findByStudent_FullName(fullName, pageable).map(enrollmentMapper::toResponse);
     }
 
     @Override
-     @Transactional
+    @Transactional(readOnly = true)
     public Page<EnrollmentResponse> findByStudentId(UUID studentId, Pageable pageable) {
         
         return enrollmentRepository.findByStudent_Id(studentId, pageable).map(enrollmentMapper::toResponse);
     }
 
     @Override
-     @Transactional
+    @Transactional(readOnly = true)
     public EnrollmentResponse getEnrollmentById(UUID id) {
         Enrollment enrollment = enrollmentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Inscripción no encontrada"));
         return enrollmentMapper.toResponse(enrollment);
     }
-    
-    
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<CourseEnrollmentStatsResponse> countEnrollmentsByCourse(Pageable pageable) {
+        return enrollmentRepository.countEnrollmentsByCourse(pageable);
+    }
 }

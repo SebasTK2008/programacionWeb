@@ -12,7 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import programacionWeb.taller1.entities.Course;
 import programacionWeb.taller1.entities.Enrollment;
 import programacionWeb.taller1.entities.Student;
-import programacionWeb.taller1.entities.dto.CourseEnrollmentStats;
+import programacionWeb.taller1.api.dto.EnrollmentDtos.CourseEnrollmentStatsResponse;
 
 class EnrollmentRepositoryTest extends AbstractRepositoryIT {
 
@@ -129,8 +129,8 @@ class EnrollmentRepositoryTest extends AbstractRepositoryIT {
         // Then
         assertThat(stats).hasSize(2);
         assertThat(stats).containsExactly(
-                new CourseEnrollmentStats(course1.getId(), "Java Course", 2L),
-                new CourseEnrollmentStats(course2.getId(), "Python Course", 1L)
+                new CourseEnrollmentStatsResponse(course1.getId(), "Java Course", 2L),
+                new CourseEnrollmentStatsResponse(course2.getId(), "Python Course", 1L)
         );
     }
 
