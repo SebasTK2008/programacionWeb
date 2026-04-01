@@ -3,6 +3,7 @@ package programacionWeb.taller1.services.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import programacionWeb.taller1.api.dto.InstructorDtos.InstructorCreateRequest;
 import programacionWeb.taller1.api.dto.InstructorDtos.InstructorResponse;
 import programacionWeb.taller1.entities.Instructor;
 
