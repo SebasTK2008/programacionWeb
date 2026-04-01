@@ -50,7 +50,8 @@ public class AssessmentServiceImpl implements AssessmentService {
     @Override
     @Transactional
     public void delete(UUID id) {
-        assessmentRepository.deleteById(id);
+        Assessment assessment = assessmentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Evaluación no encontrada"));
+        assessmentRepository.delete(assessment);
     }
 
     @Override

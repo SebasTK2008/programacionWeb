@@ -28,7 +28,6 @@ public class CourseServiceImpl implements CourseService {
     @Override
     @Transactional
     public CourseResponse createCourse(CourseCreateRequest request, UUID instructorId) {
-        
         Course course = courseMapper.toEntity(request);
         course.setCreatedAt(Instant.now());
         Instructor instructor = instructorRepository.findById(instructorId).orElseThrow(() -> new IllegalArgumentException("Instructor no encontrado"));
@@ -40,9 +39,8 @@ public class CourseServiceImpl implements CourseService {
     }
 
     @Override
-    @Transactional
-    public CourseResponse getCourseById(UUID id) {
-        
+    @Transactional(readOnly = true)
+    public CourseResponse getCourse(UUID id) {
         Course course = courseRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado"));
         return courseMapper.toResponse(course);
     }
@@ -50,69 +48,65 @@ public class CourseServiceImpl implements CourseService {
     @Override
     @Transactional
     public CourseResponse updateCourse(UUID id, CourseCreateRequest request) {
-        Course course = courseMapper.toEntity(request);
         Course existingCourse = courseRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado"));
-        course.setUpdatedAt(Instant.now());
-        course.setInstructor(existingCourse.getInstructor());
-        Course saved = courseRepository.save(course);
+        
+        existingCourse.setTitle(request.title());
+        existingCourse.setStatus(request.status());
+        existingCourse.setActive(request.active());
+        existingCourse.setUpdatedAt(Instant.now());
+
+        Course saved = courseRepository.save(existingCourse);
 
         return courseMapper.toResponse(saved);
     }
 
     @Override
     @Transactional
-    public void deleteCourse(UUID id) {
+    public void delete(UUID id) {
         Course course= courseRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado"));
         courseRepository.delete(course);
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<CourseResponse> findByActiveTrue(Pageable pageable) {
         return courseRepository.findByActiveTrue(pageable).map(courseMapper::toResponse);
     }
 
     @Override
-    @Transactional  
+    @Transactional(readOnly = true)
     public Page<CourseResponse> findByTitleContainingIgnoreCase(String title, Pageable pageable) {
         return courseRepository.findByTitleContainingIgnoreCase(title, pageable).map(courseMapper::toResponse);
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<CourseResponse> findByInstructorFullName(String fullName, Pageable pageable) {
         return courseRepository.findByInstructor_FullName(fullName, pageable).map(courseMapper::toResponse);
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<CourseResponse> findByInstructorId(UUID instructorId, Pageable pageable) {
         return courseRepository.findByInstructor_Id(instructorId, pageable).map(courseMapper::toResponse);
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<CourseResponse> findByStatus(String status, Pageable pageable) {
-        
-         Page<CourseResponse> courses = courseRepository.findByStatus(status, pageable).map(courseMapper::toResponse);
-        
+        Page<CourseResponse> courses = courseRepository.findByStatus(status, pageable).map(courseMapper::toResponse);
         return courses;
-
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<CourseResponse> findByInstructorIdAndStatus(UUID instructorId, String status, Pageable pageable) {
-        
         return courseRepository.findByInstructor_IdAndStatus(instructorId, status, pageable).map(courseMapper::toResponse);
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Page<CourseResponse> findActiveCoursesByStatus(String status, Pageable pageable) {
-        
         return courseRepository.findActiveCoursesByStatus(status, pageable).map(courseMapper::toResponse);
     }
-
-    
 }
