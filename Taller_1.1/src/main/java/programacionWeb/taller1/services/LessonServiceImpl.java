@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
-import programacionWeb.taller1.api.dto.LessonDtos.LessonRequest;
+import programacionWeb.taller1.api.dto.LessonDtos.LessonCreateRequest;
 import programacionWeb.taller1.api.dto.LessonDtos.LessonResponse;
 import programacionWeb.taller1.entities.Lesson;
 import programacionWeb.taller1.repositories.CourseRepository;
@@ -26,7 +26,7 @@ public class LessonServiceImpl implements LessonService {
 
     @Override
     @Transactional
-    public LessonResponse createLesson(LessonRequest request, UUID courseId) {
+    public LessonResponse createLesson(LessonCreateRequest request, UUID courseId) {
         Lesson lesson = lessonMapper.toEntity(request);
         Course course = courseRepository.findById(courseId).orElseThrow(() -> new IllegalArgumentException("Curso no encontrado"));
         

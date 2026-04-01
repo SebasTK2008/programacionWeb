@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
-import programacionWeb.taller1.api.dto.StudentDtos.StudentRequest;
+import programacionWeb.taller1.api.dto.StudentDtos.StudentCreateRequest;
 import programacionWeb.taller1.api.dto.StudentDtos.StudentResponse;
 import programacionWeb.taller1.entities.Student;
 import programacionWeb.taller1.repositories.StudentRepository;
@@ -25,28 +25,27 @@ public class StudentServiceImpl implements StudentService{
 
     @Override
     @Transactional
-    public StudentResponse createStudent(StudentRequest request){
-        
+    public StudentResponse createStudent(StudentCreateRequest request){
         Student student = studentMapper.toEntity(request);
-        student.setCreatedAt(Instant.now());
-        Student saved = studentRepository.save(student);
 
+        student.setCreatedAt(Instant.now());
+
+        Student saved = studentRepository.save(student);
         return studentMapper.toResponse(saved);
     }
 
      @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public StudentResponse getStudentById(UUID id){
         Student student = studentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Estudiante no encontrado"));
-
         return studentMapper.toResponse(student);
     }
 
      @Override
     @Transactional
-    public StudentResponse updateStudent(UUID id, StudentRequest request){
-        
+    public StudentResponse updateStudent(UUID id, StudentCreateRequest request){
         Student existingStudent = studentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Estudiante no encontrado"));
+        
         existingStudent.setFullName(request.fullName());
         existingStudent.setEmail(request.email());
         existingStudent.setUpdatedAt(Instant.now());
@@ -58,29 +57,28 @@ public class StudentServiceImpl implements StudentService{
 
      @Override
     @Transactional
-    public void deleteStudent(UUID id){
+    public void delete(UUID id){
         Student student = studentRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Estudiante no encontrado"));
         studentRepository.delete(student);
     }
 
      @Override
-    @Transactional
-    public Page<StudentResponse> searchStudents(String fullName, Pageable pageable){
+    @Transactional(readOnly = true)
+    public Page<StudentResponse> findByFullNameContainingIgnoreCase(String fullName, Pageable pageable){
         Page<Student> students = studentRepository.findByFullNameContainingIgnoreCase(fullName, pageable);
         return students.map(studentMapper::toResponse);
     }
 
      @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public Optional<StudentResponse> findByEmail(String email){
         return studentRepository.findByEmail(email).map(studentMapper::toResponse);
     }
 
 
      @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public boolean existsByEmail(String email){
         return studentRepository.existsByEmail(email);
     }
-
 }

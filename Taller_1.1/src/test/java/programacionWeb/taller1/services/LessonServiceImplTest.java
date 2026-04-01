@@ -23,7 +23,7 @@ import java.util.UUID;
 import java.util.Optional;
 import java.util.List;
 
-import programacionWeb.taller1.api.dto.LessonDtos;
+import programacionWeb.taller1.api.dto.LessonDtos.*;
 import programacionWeb.taller1.repositories.CourseRepository;
 import programacionWeb.taller1.repositories.LessonRepository;
 import programacionWeb.taller1.services.mapper.LessonMapper;
@@ -49,7 +49,7 @@ public class LessonServiceImplTest {
         var lessonId = UUID.randomUUID();
         var courseId = UUID.randomUUID();
 
-        var request = new LessonDtos.LessonRequest("Lesson 1", 1);
+        var request = new LessonCreateRequest("Lesson 1", 1);
         var course = Course.builder().id(courseId).title("Math 1").status("Open").active(true).createdAt(Instant.now()).build();
     
         when(lessonRepository.save(any())).thenAnswer(invocation -> {

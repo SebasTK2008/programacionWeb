@@ -8,11 +8,11 @@ import org.springframework.data.domain.Pageable;
 import programacionWeb.taller1.api.dto.StudentDtos.*;
 
 public interface StudentService {
-    StudentResponse createStudent(StudentRequest request);
+    StudentResponse createStudent(StudentCreateRequest request);
     StudentResponse getStudentById(UUID id);
-    StudentResponse updateStudent(UUID id, StudentRequest request);
-    void deleteStudent(UUID id);
-    Page<StudentResponse> searchStudents(String fullName, Pageable pageable);
+    StudentResponse updateStudent(UUID id, StudentCreateRequest request);
+    void delete(UUID id);
+    Page<StudentResponse> findByFullNameContainingIgnoreCase(String fullName, Pageable pageable);
     Optional<StudentResponse> findByEmail(String email);
     boolean existsByEmail(String email);
 }
